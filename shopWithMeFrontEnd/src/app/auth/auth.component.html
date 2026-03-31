@@ -1,0 +1,80 @@
+<div class="row">
+  <div class="col-xs-12 col-md-6 col-md-offset-3">
+    <h3>Hi! Please Login to shopping World</h3>
+    <!-- <div class="alert alert-danger" *ngIf="err">
+            <p>{{err}}</p>
+        </div> -->
+    <app-alert
+      [message]="err"
+      *ngIf="err"
+      (close)="onHandleError()"
+    ></app-alert>
+    <div>
+      <app-loading-spinner
+        *ngIf="isLoading"
+        style="text-align: center"
+      ></app-loading-spinner>
+    </div>
+    <form
+      *ngIf="!isLoading"
+      #loginForm="ngForm"
+      (ngSubmit)="onSubmit(loginForm)"
+    >
+      <div class="form-group">
+        <img
+          src="assets/images/logo.jpeg"
+          alt="ShopWithMe Logo"
+          height="40"
+          class="me-2"
+        />
+        <label for="'email"></label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          ngModel
+          class="form-control"
+          required
+          email
+          #mail="ngModel"
+        />
+        <span
+          class="text-danger"
+          *ngIf="mail.errors && (mail.dirty || mail.touched)"
+          >Enter a valid Email</span
+        >
+      </div>
+      <div class="form-group">
+        <label for="pass"></label>
+        <input
+          name="pass"
+          id="pass"
+          ngModel
+          class="form-control"
+          required
+          minlength="6"
+          pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,12}$"
+          #pass="ngModel"
+        />
+        <span
+          class="text-danger"
+          *ngIf="pass.errors && (pass.dirty || pass.touched)"
+          >Enter a valid password</span
+        >
+      </div>
+      <div class="form-group">
+        <button
+          class="btn btn-primary"
+          type="submit"
+          [disabled]="!loginForm.valid"
+        >
+          {{ LoginOrSignupMode ? "Signup" : "Login" }}
+        </button>
+        |
+        <button class="btn btn-primary" (click)="OnSwitchingMode()">
+          {{ LoginOrSignupMode ? "Do you wanna Login" : "Do you wanna Signup" }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+    <ul class="list-unstyled">
+        <li *ngFor="let cat of category;">
+            <a style="cursor: pointer;" 
+            [routerLink]="['/shop/category', cat.categoryName ,cat.id]" 
+            routerLinkActive="active"
+            class="list-group-item clearfix">
+             <span>{{cat.categoryName}}</span>
+         </a>
+        </li>
+    </ul>
+    <button class="btn btn-outline-light mt-3 w-100" (click)="toggleSidebar()">Toggle</button>
+</div>

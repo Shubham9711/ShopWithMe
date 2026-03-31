@@ -1,0 +1,47 @@
+<div class="container py-5">
+    <div class="row">
+      @if (products.length === 0 && dataLoaded){
+        <app-alert [message]="err" (close)="onHandleError()"></app-alert>
+      } @else{
+        @for (prod of products; track prod.id) {
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm" style="cursor: pointer;" >
+            <div (click) = "onClick(prod.id)" >
+              <img [src]="prod.imgURL" class="card-img-top" [alt]="prod.name" />
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold">{{ prod.name }}</h5>
+                <p class="text-muted">{{ prod.description }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-bold text-success">₹{{ prod.unitPrice }}</span>
+                  <span class="text-danger">Stock: {{ prod.unitsInStock }}</span>
+                </div>
+              </div>
+            </div>
+             <button class="btn btn-primary mt-3 w-100" (click) = "addToCart(prod)">Add to Cart</button>
+            </div>
+          </div>
+        }
+             <div class="footer-pagination mt-4">
+               <div class="col-md-12 text-center">
+                  <ngb-pagination [(page)]="pageNumber"
+                                  [pageSize]="pageSize"
+                                  [collectionSize]="pageElements"
+                                  [maxSize]="5"
+                                  [boundaryLinks]="true"
+                                  (pageChange)="listProducts()">
+                  </ngb-pagination>
+              </div>
+              <div class="col-md-3 mt-2" style="text-align: right;">
+                <span class="mr-2">Page Size : </span>
+                <select #pageSelection (change)="updatePagination(pageSelection.value)">
+                  <option selected = "true">10</option>
+                  <option>20</option>
+                  <option>50</option>
+                  <option>100</option>                  
+                </select>
+              </div>
+              </div>
+      } 
+    </div>
+  </div>
+  
